@@ -2,25 +2,126 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0F172A;
+  --nav-hover-color: #0891B2;
+  --nav-bg-color: #06B6D4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-extrabold {
+  font-family: "Poppins", sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+
+
+.inter-regular{
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+}
+
+.wrapper{
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto
+}
+
+.row{
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+/* header */
+header img{
+  width: 150px;
+}
+
+nav{
+  margin: 50px 0 0 0;
+}
+
+nav ul li a{
+  background: var(--nav-bg-color);
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-family: "Inter", sans-serif;
+}
+
+nav ul li a:hover{
+  background: #D946EF;
+  color: var(--nav-hover-color);
+  transition: 0.3s ease-in-out;
+}
+
+/* banner */
+.banner{
+  background: linear-gradient(135deg, #D946EF, #06B6D4, #F97316);
+  padding: 50px 20px 10px;
+  margin: 150px auto 0;
+}
+.image-banner{
+  margin: 30px auto;
+  width: 80%;
+}
+.banner-button{
+  display: block;
+  background: #FACC15;
+  margin: 20px auto;
+  padding: 10px 30px;
+  border-radius: 5px;
+}
+.banner-button:hover{
+  background: #F59E0B;
+  color: #ffffff;
+  transition: 0.3s ease-in-out;
+}
+/* about */
+.about{
+  background: #F1F5F9;
+  padding: 40px 20px;
+}
+.about p{
+  margin: 20px auto;
+  width: 85%;
+  line-height: 1.6;
+}
+/* products */
+.product-content img{
+  width: 20%;
 }
