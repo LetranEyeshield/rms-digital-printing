@@ -2,12 +2,14 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #0F172A;
-  --nav-hover-color: #0891B2;
-  --nav-bg-color: #06B6D4;
+  --foreground: #0f172a;
+  --nav-hover-color: #0891b2;
+  --nav-bg-color: #06b6d4;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -31,8 +33,7 @@
   font-style: normal;
 }
 
-
-.inter-regular{
+.inter-regular {
   font-family: "Inter", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
@@ -46,36 +47,36 @@ body {
   font-size: 16px;
 }
 
-.wrapper{
+.wrapper {
   width: 100%;
   max-width: 1280px;
-  margin: 0 auto
+  margin: 0 auto;
 }
 
-.row{
+.row {
   width: 100%;
   max-width: 1260px;
   margin: 0 auto;
 }
 
-header{
+/* header{
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1000;
-}
+} */
 
 /* header */
-header img{
+header img {
   width: 150px;
 }
 
-nav{
+nav {
   margin: 50px 0 0 0;
 }
 
-nav ul li a{
+nav ul li a {
   background: var(--nav-bg-color);
   color: #ffffff;
   padding: 10px 20px;
@@ -83,45 +84,165 @@ nav ul li a{
   font-family: "Inter", sans-serif;
 }
 
-nav ul li a:hover{
-  background: #D946EF;
+nav ul li a:hover {
+  background: #d946ef;
   color: var(--nav-hover-color);
   transition: 0.3s ease-in-out;
 }
 
 /* banner */
-.banner{
-  background: linear-gradient(135deg, #D946EF, #06B6D4, #F97316);
+.banner {
+  background: linear-gradient(135deg, #d946ef, #06b6d4, #f97316);
   padding: 50px 20px 10px;
-  margin: 150px auto 0;
+  /* margin: 150px auto 0; */
+  margin: 10px auto 0;
 }
-.image-banner{
+.image-banner {
   margin: 30px auto;
   width: 80%;
 }
-.banner-button{
+.banner-button {
   display: block;
-  background: #FACC15;
+  background: #facc15;
   margin: 20px auto;
   padding: 10px 30px;
   border-radius: 5px;
 }
-.banner-button:hover{
-  background: #F59E0B;
+.banner-button:hover {
+  background: #f59e0b;
   color: #ffffff;
   transition: 0.3s ease-in-out;
 }
 /* about */
-.about{
-  background: #F1F5F9;
+.about {
+  background: #f1f5f9;
   padding: 40px 20px;
 }
-.about p{
+.about p {
   margin: 20px auto;
   width: 85%;
   line-height: 1.6;
 }
 /* products */
-.product-content img{
-  width: 20%;
+.products-section {
+  padding: 40px 0 60px;
+  background: #d946ef;
 }
+.products-section h2 {
+  margin-bottom: 40px;
+}
+.product-wrapper {
+  width: 100%;
+  margin: 0 auto;
+}
+.product-content {
+  width: 19%;
+  text-align: center;
+  margin: 0 auto;
+  border: 1px solid #e2e8f0;
+}
+.product-content img {
+  width: 100%;
+}
+.product-content img:hover {
+  transform: scale(1.05);
+  transition: 1s ease-in-out;
+}
+.product-content span {
+  background: var(--nav-bg-color);
+  display: block;
+  font-family: "Inter", sans-serif;
+  padding: 10px 0;
+}
+.products-section span:hover {
+  background: #d946ef;
+  color: #ffffff;
+  /* color: var(--nav-hover-color); */
+  transition: 0.3s ease-in-out;
+}
+/* reviews  */
+.reviews-section {
+  padding: 40px 20px;
+  background: #ecfeff;
+}
+.reviews-wrapper {
+  margin: 20px auto;
+}
+.review-content {
+  width: 80%;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+.review-content .stars i {
+  color: #fbbf24;
+}
+.review-content p {
+  margin: 0 auto;
+}
+.review-button {
+  display: block;
+  background: #facc15;
+  margin: 10px auto;
+  padding: 10px 30px;
+  border-radius: 5px;
+}
+.review-button:hover {
+  background: #f59e0b;
+  color: #ffffff;
+  transition: 0.3s ease-in-out;
+}
+/* contact */
+.contact-section {
+  padding: 40px 20px;
+  background: #f1f5f9;
+}
+.contact-section .row{
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+.contact-section h2 {
+  margin-bottom: 40px;
+}
+.contact-section form {
+  width: 40%;
+  margin: 0 auto;
+  border: 1px solid var(--nav-bg-color);
+  border-radius: 20px;
+  padding: 30px;
+}
+.contact-section form input,
+.contact-section form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+}
+.contact-section form button {
+  background: var(--nav-bg-color);
+  color: #ffffff;
+  padding: 10px 30px;
+  border-radius: 5px;
+  margin: 0 auto;
+  display: block;
+}
+.contact-section form button:hover {
+  background: #d946ef;
+  transition: 0.3s ease-in-out;
+}
+.contact-icons {
+  border: 1px solid var(--nav-bg-color);
+  border-radius: 20px;
+  padding: 30px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.contact-icons a {
+  color: #ffffff;
+  font-size: 24px;
+}
+.contact-icons a:hover {
+  color: var(--nav-hover-color);
+  transition: 0.3s ease-in-out;
+} 

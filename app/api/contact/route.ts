@@ -1,0 +1,49 @@
+import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import { ContactValidator } from "@/app/lib/validators/contact";
+
+export async function POST(request: Request) {
+  try {
+    // 1. Parse and validate request body using Zod
+    const body = await request.json();
+    const validatedData = ContactValidator.parse(body); // throws if invalid
+
+    const { firstName, lastName, email, phone, message } = validatedData;
+
+    // 2. Setup Nodemailer transporter
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_PASS,
+      },
+    });
+
+    // 3. Send email
+    await transporter.sendMail({
+      from: `"${firstName} ${lastName}" <${email}>`,
+      to: process.env.TO_EMAIL,
+      subject: "Email From RM'S Digital PRINTING Website",
+      html: `
+        <h3>New message from your RM'S Digital PRINTING website contact form</h3>
+        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || "N/A"}</p>
+        <p><strong>Message:</strong><br/>${message}</p>
+      `,
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    // 4. Handle Zod validation errors separately
+    if (err instanceof Error && "issues" in err) {
+      return NextResponse.json(
+        { success: false, errors: err.issues },
+        { status: 400 }
+      );
+    }
+
+    console.error("Email sending failed:", err);
+    return NextResponse.json({ success: false }, { status: 500 });
+  }
+}
