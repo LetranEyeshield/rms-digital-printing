@@ -67,10 +67,7 @@ export default function ContactForm() {
   return (
     <div className="contact-section">
       <div className="row">
-        <form
-          onSubmit={handleSubmit}
-          className="contact-form rounded"
-        >
+        <form onSubmit={handleSubmit} className="contact-form rounded">
           <h2 className="text-4xl  poppins-bold text-center">Contact Us</h2>
 
           <div className="name-fields">
