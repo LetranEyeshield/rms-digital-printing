@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/app/lib/axios";
+import toast from "react-hot-toast";
 
 interface BuyerInfo {
   firstName: string;
@@ -21,7 +22,6 @@ export default function ContactForm() {
     message: "",
   });
 
-  const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (
@@ -33,32 +33,48 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setStatus("");
 
     try {
       const res = await api.post("/contact", formData);
 
-      if (res.status === 200) {
-        setStatus("✅ Message sent successfully!");
-        setFormData({
-          firstName: "",
-          lastName: "",
-          email: "",
-          phone: "",
-          message: "",
-        });
-      } else if (res.status === 400 && res.data.errors) {
-        // Show Zod validation errors
-        const messages = res.data.errors
-          .map((err: any) => `${err.path.join(".")}: ${err.message}`)
-          .join(", ");
-        setStatus("⚠️ Validation error: " + messages);
-      } else {
-        setStatus("❌ Something went wrong. Please try again.");
-      }
-    } catch (err) {
+      toast.success("Message sent successfully!",{
+        duration: 3000,
+        style: {
+          padding: "12px 20px",
+          borderRadius: "8px",
+        },
+      });
+
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (err: any) {
       console.error("API request failed:", err);
-      setStatus("❌ Something went wrong. Please try again.");
+
+      // ✅ Handle Zod validation errors
+      if (err.response?.status === 400 && err.response.data?.errors) {
+        const errors = err.response.data.errors;
+
+        errors.forEach((error: any) => {
+          //toast.error(`${error.path.join(".")}: ${error.message}`);
+          toast.error(`${error.message}`, {
+            duration: 3000,
+            style: {
+              padding: "12px 20px",
+              borderRadius: "8px",
+            },
+          });
+        });
+
+        return;
+      }
+
+      // ❌ Other errors
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -129,20 +145,6 @@ export default function ContactForm() {
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
-
-          {status && (
-            <p
-              className={`text-sm ${
-                status.startsWith("✅")
-                  ? "text-green-400"
-                  : status.startsWith("⚠️")
-                    ? "text-yellow-400"
-                    : "text-red-400"
-              }`}
-            >
-              {status}
-            </p>
-          )}
         </form>
 
         {/* Contact icons */}

@@ -51,9 +51,54 @@
 
 //
 //WITH UNSTASH/QSTASH
+// import { NextResponse } from "next/server";
+// import { ContactValidator } from "@/app/lib/validators/contact";
+// import { Client } from "@upstash/qstash";
+
+// export async function POST(request: Request) {
+//   try {
+//     const body = await request.json();
+//     const validatedData = ContactValidator.parse(body);
+
+//     const qstash = new Client({
+//       token: process.env.QSTASH_TOKEN!,
+//     });
+
+//     if (process.env.NODE_ENV === "development") {
+//       // ✅ LOCAL: call directly
+//       await fetch("http://localhost:3000/api/send-email", {
+//         method: "POST",
+//         body: JSON.stringify(validatedData),
+//       });
+//     } else {
+//       // ✅ PRODUCTION: use QStash
+//       await qstash.publishJSON({
+//         url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`,
+//         body: validatedData,
+//       });
+//     }
+
+//     return NextResponse.json({ success: true });
+//   } catch (err: any) {
+//     if (err.issues) {
+//       return NextResponse.json(
+//         { success: false, errors: err.issues },
+//         { status: 400 }
+//       );
+//     }
+
+//     console.error("Failed to enqueue email task:", err);
+//     return NextResponse.json({ success: false }, { status: 500 });
+//   }
+// }
+//
+//
+//
+//WITHOUT UNSTASH/QSTASH AND ZOD VALIDATION
 import { NextResponse } from "next/server";
 import { ContactValidator } from "@/app/lib/validators/contact";
 import { Client } from "@upstash/qstash";
+import { ZodError } from "zod"; // ✅ ADD THIS
 
 export async function POST(request: Request) {
   try {
@@ -65,13 +110,14 @@ export async function POST(request: Request) {
     });
 
     if (process.env.NODE_ENV === "development") {
-      // ✅ LOCAL: call directly
       await fetch("http://localhost:3000/api/send-email", {
         method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(validatedData),
       });
     } else {
-      // ✅ PRODUCTION: use QStash
       await qstash.publishJSON({
         url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`,
         body: validatedData,
@@ -79,16 +125,27 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (err: any) {
-    if (err.issues) {
+  } catch (err: unknown) {
+    // ✅ Proper Zod error handling
+    if (err instanceof ZodError) {
       return NextResponse.json(
-        { success: false, errors: err.issues },
+        {
+          success: false,
+          errors: err.issues, // 👈 this is what frontend uses
+        },
         { status: 400 }
       );
     }
 
     console.error("Failed to enqueue email task:", err);
-    return NextResponse.json({ success: false }, { status: 500 });
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Internal server error",
+      },
+      { status: 500 }
+    );
   }
 }
 
