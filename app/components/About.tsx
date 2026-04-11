@@ -1,9 +1,10 @@
+'use client';
 export default function About() {
   return (
     <div className="about flex flex-col justify-center">
       <div className="row">
         <h2 className="text-4xl poppins-bold text-center">About Us</h2>
-        <p className="text-lg text-center leading-relaxed">
+        <p className="text-center leading-relaxed">
           At RM&apos;S Digital Printing, creativity meets quality in every
           product we make. What started with custom-printed mugs has grown into
           a one-stop shop for personalized items perfect for gifts, events, and

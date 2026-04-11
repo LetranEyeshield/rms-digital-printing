@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 
 //USE FOR SEO
 export const metadata: Metadata = {
@@ -45,7 +47,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        {children} <Toaster position="top-center" />
+        <div className="wrapper">
+          <Toaster position="top-center" />
+          <Header />
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

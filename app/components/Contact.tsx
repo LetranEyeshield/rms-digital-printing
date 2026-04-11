@@ -42,6 +42,7 @@ export default function ContactForm() {
         style: {
           padding: "12px 20px",
           borderRadius: "8px",
+          textAlign: "center",
         },
       });
 
@@ -62,10 +63,11 @@ export default function ContactForm() {
         errors.forEach((error: any) => {
           //toast.error(`${error.path.join(".")}: ${error.message}`);
           toast.error(`${error.message}`, {
-            duration: 3000,
+            duration: 5000,
             style: {
               padding: "12px 20px",
               borderRadius: "8px",
+              textAlign: "center",
             },
           });
         });
@@ -140,7 +142,7 @@ export default function ContactForm() {
             className={`rounded text-white ${
               loading
                 ? "bg-gray-500 cursor-not-allowed"
-                : "bg-blue-600 hover:bg-blue-500"
+                : "bg-blue-600 hover:bg-blue-500 hover:cursor-pointer"
             }`}
           >
             {loading ? "Sending..." : "Send Message"}
