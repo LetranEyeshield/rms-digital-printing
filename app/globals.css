@@ -78,21 +78,24 @@ header img {
   width: 150px;
 }
 
-header nav {
+.nav-menu {
   margin: 50px 0 0 0;
 }
-
-header nav ul li a {
-  /* background: var(--nav-bg-color);
-  color: #ffffff; */
+.nav-menu ul {
+  display: flex;
+  gap: 20px;
+}
+.nav-menu ul li a {
+  background: var(--nav-bg-color);
+  color: #ffffff;
   padding: 10px 20px;
   border-radius: 5px;
   font-family: "Inter", sans-serif;
 }
 
-header nav ul li a:hover {
-  /* background: #d946ef;
-  color: var(--nav-hover-color); */
+.nav-menu ul li a:hover {
+  background: #d946ef;
+  color: var(--nav-hover-color);
   transition: 0.3s ease-in-out;
 }
 
@@ -343,23 +346,23 @@ hr {
   color: #ffffff;
 }
 .pagination-div {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-top: 20px;
 }
 .pagination-div button {
-  background: var(--nav-bg-color);
-  color: #ffffff;
-  padding: 3px 10px;
+  padding: 5px 15px;
   border-radius: 5px;
 }
 .pagination-div button:hover {
   cursor: pointer;
-  background: #ffffff;
-  color: var(--nav-hover-color);
   transition: 0.3s ease-in-out;
 }
 .reviews-page {
   padding: 40px 20px;
-  background: #ecfeff;
+  background: var(--nav-bg-color);
 }
 .reviews-page h2{
   margin: 0 auto 30px;

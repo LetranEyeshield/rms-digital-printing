@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/app/lib/axios";
 import toast from "react-hot-toast";
-import Banner from "../components/Banner";
+// import Banner from "../components/Banner";
 
 interface BuyerInfo {
   firstName: string;
@@ -15,14 +15,14 @@ interface BuyerInfo {
 }
 
 export default function ContactForm() {
-  useEffect(() => {
-    const section = document.getElementById("contact-h2");
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   const section = document.getElementById("contact-h2");
+  //   if (section) {
+  //     section.scrollIntoView({
+  //       behavior: "smooth",
+  //     });
+  //   }
+  // }, []);
 
   const [formData, setFormData] = useState<BuyerInfo>({
     firstName: "",
@@ -94,7 +94,7 @@ export default function ContactForm() {
 
   return (
     <>
-      <Banner />
+      {/* <Banner /> */}
       <div className="contact-page">
         <div className="row">
           <form onSubmit={handleSubmit} className="contact-form rounded">

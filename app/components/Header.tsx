@@ -1,54 +1,69 @@
-'use client';
-import { usePathname } from "next/dist/client/components/navigation";
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { useState } from "react";
+
 
 export default function Header() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="w-full">
       <div className="row flex justify-between">
-        <img src="/rms-logo.png" alt="Company Logo" loading="lazy"/>
-        <nav>
-          <ul className="flex gap-6">
+        <img src="/rms-logo.png" alt="Company Logo" />
+
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="menu-button"
+        >
+          {menuOpen ? "Close ✕" : "Menu ☰"}
+        </button>
+
+        <nav className={`nav-menu ${menuOpen ? "open" : ""}`}>
+          <ul>
             <li>
-              <Link href="/"
-               className=
-                  "bg-blue-400 text-white hover:bg-pink-600 hover:text-gray-300"
-                >Home</Link>
+              <Link href="/" onClick={() => setMenuOpen(false)}>
+                Home
+              </Link>
             </li>
+
             <li>
               <Link
                 href="/about"
-                className={
-                  pathname === "/about" ? "bg-pink-600 font-bold text-gray-100" : "bg-blue-400 text-white hover:bg-pink-600 hover:text-gray-300"
-                }
+                onClick={() => setMenuOpen(false)}
+                className={pathname === "/about" ? "active-link" : ""}
               >
                 About Us
               </Link>
             </li>
+
             <li>
-              <Link href="/products"
-                className={
-                  pathname === "/products" ? "bg-pink-600 font-bold text-gray-100" : "bg-blue-400 text-white hover:bg-pink-600 hover:text-gray-300"
-                }
+              <Link
+                href="/products"
+                onClick={() => setMenuOpen(false)}
+                className={pathname === "/products" ? "active-link" : ""}
               >
                 Products
               </Link>
             </li>
+
             <li>
-              <Link href="/reviews"
-                className={
-                  pathname === "/reviews" ? "bg-pink-600 font-bold text-gray-100" : "bg-blue-400 text-white hover:bg-pink-600 hover:text-gray-300"
-                }
+              <Link
+                href="/reviews"
+                onClick={() => setMenuOpen(false)}
+                className={pathname === "/reviews" ? "active-link" : ""}
               >
                 Reviews
               </Link>
             </li>
+
             <li>
-              <Link href="/contact"
-                className={
-                  pathname === "/contact" ? "bg-pink-600 font-bold text-gray-100" : "bg-blue-400 text-white hover:bg-pink-600 hover:text-gray-300"
-                }
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className={pathname === "/contact" ? "active-link" : ""}
               >
                 Contact Us
               </Link>

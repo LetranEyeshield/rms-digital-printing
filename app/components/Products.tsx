@@ -43,6 +43,12 @@ export default function Products() {
             <span>Loot Bags</span>
           </Link>
         </div>
+         <div className="product-content">
+          <Link href="/products#loot-bags-h3">
+            <img src="loot-bags.jpg" alt="loot bags photo" loading="lazy" />
+            <span>Loot Bags</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

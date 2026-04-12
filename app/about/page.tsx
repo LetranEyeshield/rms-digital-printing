@@ -1,19 +1,19 @@
 "use client";
-import { useEffect } from "react";
-import Banner from "../components/Banner";
+// import { useEffect } from "react";
+// import Banner from "../components/Banner";
 
 export default function About() {
-  useEffect(() => {
-    const section = document.getElementById("about-h2");
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   const section = document.getElementById("about-h2");
+  //   if (section) {
+  //     section.scrollIntoView({
+  //       behavior: "smooth",
+  //     });
+  //   }
+  // }, []);
   return (
     <>
-      <Banner />
+      {/* <Banner /> */}
       <div className="about-page">
         <div className="row">
           <h2 id="about-h2" className="text-4xl poppins-bold text-center">

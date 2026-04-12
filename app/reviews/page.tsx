@@ -1,22 +1,24 @@
-'use client';
-import { useEffect } from "react";
-import Banner from "../components/Banner";
+"use client";
+// import { useEffect } from "react";
+// import Banner from "../components/Banner";
 
 export default function Reviews() {
-  useEffect (() => {
-    const section = document.getElementById("reviews-h2");
-    if (section) {
-      section.scrollIntoView({
-        behavior: "smooth",
-      });
-    }
-  }, []);
+  // useEffect(() => {
+  //   const section = document.getElementById("reviews-h2");
+  //   if (section) {
+  //     section.scrollIntoView({
+  //       behavior: "smooth",
+  //     });
+  //   }
+  // }, []);
 
   return (
     <>
-      <Banner />
+      {/* <Banner /> */}
       <div className="reviews-page">
-        <h2 id="reviews-h2" className="text-4xl poppins-bold text-center">Reviews</h2>
+        <h2 id="reviews-h2" className="text-4xl poppins-bold text-center">
+          Reviews
+        </h2>
         <div className="reviews-wrapper flex flex-col justify-center gap-8">
           <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
@@ -98,6 +100,22 @@ export default function Reviews() {
             </p>
             <span className="author text-sm poppins-regular text-center">
               - Lerma Lagmay -
+            </span>
+          </div>
+          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+            <span className="stars">
+              <i className="fas fa-star"></i>
+              <i className="fas fa-star"></i>
+              <i className="fas fa-star"></i>
+              <i className="fas fa-star"></i>
+              <i className="fas fa-star"></i>
+            </span>
+            <p className="text-lg poppins-regular text-center leading-relaxed">
+              Maraming salamat po, super satisfied. Napaka ganda po ng print,
+              oorder po uli' ako next time
+            </p>
+            <span className="author text-sm poppins-regular text-center">
+              - Gloria Macarling -
             </span>
           </div>
         </div>
