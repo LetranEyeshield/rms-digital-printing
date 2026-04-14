@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 
-
 export default function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -14,10 +13,7 @@ export default function Header() {
       <div className="row flex justify-between">
         <img src="/rms-logo.png" alt="Company Logo" />
 
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="menu-button"
-        >
+        <button onClick={() => setMenuOpen(!menuOpen)} className="menu-button">
           {menuOpen ? "Close ✕" : "Menu ☰"}
         </button>
 
@@ -33,20 +29,78 @@ export default function Header() {
               <Link
                 href="/about"
                 onClick={() => setMenuOpen(false)}
-                className={pathname === "/about" ? "active-link" : ""}
+                className={pathname === "/about" ? "active-link" : "the-link"}
               >
                 About Us
               </Link>
             </li>
 
-            <li>
+            <li className="header-products-link">
               <Link
-                href="/products"
+                href="#"
                 onClick={() => setMenuOpen(false)}
-                className={pathname === "/products" ? "active-link" : ""}
+                className="relative"
               >
                 Products
               </Link>
+              <ul id="header-products-nav">
+                <li>
+                  <Link
+                    href="/mugs"
+                    onClick={() => setMenuOpen(false)}
+                    className={pathname === "/mugs" ? "active-link" : ""}
+                  >
+                    Mugs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/sintra"
+                    onClick={() => setMenuOpen(false)}
+                    className={pathname === "/sintra" ? "active-link" : ""}
+                  >
+                    Sintra Boards
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/money-envelopes"
+                    onClick={() => setMenuOpen(false)}
+                    className={
+                      pathname === "/money-envelopes" ? "active-link" : ""
+                    }
+                  >
+                    Money Envelopes
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/ref-magnets"
+                    onClick={() => setMenuOpen(false)}
+                    className={pathname === "/ref-magnets" ? "active-link" : ""}
+                  >
+                    Ref Magnets
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/loot-bags"
+                    onClick={() => setMenuOpen(false)}
+                    className={pathname === "/loot-bags" ? "active-link" : ""}
+                  >
+                    Loot Bags
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/tote-bags"
+                    onClick={() => setMenuOpen(false)}
+                    className={pathname === "/tote-bags" ? "active-link" : ""}
+                  >
+                    Tote Bags
+                  </Link>
+                </li>
+              </ul>
             </li>
 
             <li>

@@ -3,7 +3,6 @@ import { usePathname } from "next/dist/client/components/navigation";
 import Link from "next/link";
 
 export default function Footer() {
-  
   const pathname = usePathname();
   return (
     <footer className="w-full">
@@ -27,17 +26,91 @@ export default function Footer() {
                 About Us
               </Link>
             </li>
-            <li>
+            <li className="footer-products-link relative">
               <Link
-                href="/products"
+                href="#"
                 className={
-                  pathname === "/products"
+                  pathname === "#"
                     ? "text-pink-600"
                     : "text-white hover:text-pink-600"
                 }
               >
                 Products
               </Link>
+              <ul id="footer-products-nav">
+                <li>
+                  <Link
+                    href="/mugs"
+                    className={
+                      pathname === "/mugs"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Mugs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/sintra"
+                    className={
+                      pathname === "/sintra"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Sintra Boards
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/money-envelopes"
+                    className={
+                      pathname === "/money-envelopes"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Money Envelopes
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/ref-magnets"
+                    className={
+                      pathname === "/ref-magnets"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Ref Magnets
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/loot-bags"
+                    className={
+                      pathname === "/loot-bags"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Loot Bags
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/tote-bags"
+                    className={
+                      pathname === "/tote-bags"
+                        ? "text-pink-600"
+                        : "text-white hover:text-pink-600"
+                    }
+                  >
+                    Tote Bags
+                  </Link>
+                </li>
+              </ul>
             </li>
             <li>
               <Link

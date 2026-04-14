@@ -6,13 +6,17 @@ export default function Products() {
       <h2 className="text-4xl poppins-bold text-center">Our Products</h2>
       <div className="product-wrapper flex justify-center">
         <div className="product-content">
-          <Link href="/products#mugs-h3">
+          {/* <Link href="/products#mugs-h3">
+            <img src="gallery-mug.jpg" alt="mug photo" loading="lazy" />
+            <span>Mugs</span>
+          </Link> */}
+          <Link href="/mugs">
             <img src="gallery-mug.jpg" alt="mug photo" loading="lazy" />
             <span>Mugs</span>
           </Link>
         </div>
         <div className="product-content">
-          <Link href="/products#sintra-h3">
+          <Link href="/sintra">
             <img
               src="sintra-board.jpg"
               alt="sintra board photo"
@@ -22,7 +26,7 @@ export default function Products() {
           </Link>
         </div>
         <div className="product-content">
-          <Link href="/products#money-h3">
+          <Link href="/money-envelopes">
             <img
               src="money-envelope.jpg"
               alt="money envelope photo"
@@ -32,21 +36,21 @@ export default function Products() {
           </Link>
         </div>
         <div className="product-content">
-          <Link href="/products#ref-magnets-h3">
+          <Link href="/ref-magnets">
             <img src="ref-magnets.jpg" alt="ref magnets photo" loading="lazy" />
             <span>Ref Magnets</span>
           </Link>
         </div>
         <div className="product-content">
-          <Link href="/products#loot-bags-h3">
+          <Link href="/loot-bags">
             <img src="loot-bags.jpg" alt="loot bags photo" loading="lazy" />
             <span>Loot Bags</span>
           </Link>
         </div>
-         <div className="product-content">
-          <Link href="/products#loot-bags-h3">
-            <img src="loot-bags.jpg" alt="loot bags photo" loading="lazy" />
-            <span>Loot Bags</span>
+        <div className="product-content">
+          <Link href="/tote-bags">
+            <img src="tote-bags.jpg" alt="loot bags photo" loading="lazy" />
+            <span>Tote Bags</span>
           </Link>
         </div>
       </div>
