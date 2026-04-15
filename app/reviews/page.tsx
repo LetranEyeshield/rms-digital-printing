@@ -19,8 +19,8 @@ export default function Reviews() {
         <h2 id="reviews-h2" className="text-4xl poppins-bold text-center">
           Reviews
         </h2>
-        <div className="reviews-wrapper flex flex-col justify-center gap-8">
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+        <div className="reviews-wrapper flex flex-col justify-center">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>
@@ -36,7 +36,7 @@ export default function Reviews() {
               - Myrasol Fruto Orpiano -
             </span>
           </div>
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>
@@ -52,7 +52,7 @@ export default function Reviews() {
               - Emma Rhose Baniaga -
             </span>
           </div>
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>
@@ -68,7 +68,7 @@ export default function Reviews() {
               - Rosemarie Macarling Baniaga -
             </span>
           </div>
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>
@@ -86,7 +86,7 @@ export default function Reviews() {
               - Jessica Fernandez Alviar -
             </span>
           </div>
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>
@@ -102,7 +102,7 @@ export default function Reviews() {
               - Lerma Lagmay -
             </span>
           </div>
-          <div className="review-content flex flex-col justify-center gap-4 text-center border-2 border-gray-300 rounded-lg">
+          <div className="review-content flex flex-col justify-center text-center border-2 border-gray-300 rounded-lg">
             <span className="stars">
               <i className="fas fa-star"></i>
               <i className="fas fa-star"></i>

@@ -28,9 +28,15 @@ export default function Footer() {
             </li>
             <li className="footer-products-link relative">
               <Link
+                id="product-footer"
                 href="#"
                 className={
-                  pathname === "#"
+                  pathname === "/mugs" ||
+                  pathname === "/sintra" ||
+                  pathname === "/money-envelopes" ||
+                  pathname === "/ref-magnets" ||
+                  pathname === "/loot-bags" ||
+                  pathname === "/tote-bags"
                     ? "text-pink-600"
                     : "text-white hover:text-pink-600"
                 }

@@ -39,7 +39,16 @@ export default function Header() {
               <Link
                 href="#"
                 onClick={() => setMenuOpen(false)}
-                className="relative"
+                className={
+                  pathname === "/mugs" ||
+                  pathname === "/sintra" ||
+                  pathname === "/money-envelopes" ||
+                  pathname === "/ref-magnets" ||
+                  pathname === "/loot-bags" ||
+                  pathname === "/tote-bags"
+                    ? "active-link"
+                    : "relative"
+                }
               >
                 Products
               </Link>

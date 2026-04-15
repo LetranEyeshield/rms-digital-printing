@@ -14,13 +14,25 @@
 }
 
 @media (max-width: 1024px) {
-  header nav {
+  .nav-menu {
     margin: 50px 20px 0 0;
+  }
+  header img {
+    margin: 0 0 0 20px;
+  }
+  .grid-div {
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 835px) {
+  .contact-page .contact-icons a {
+    font-size: 20px;
   }
 }
 
 @media (max-width: 792px) {
-  header nav ul li a {
+  .nav-menu ul li a {
     padding: 7px 18px;
   }
   header img {
@@ -60,6 +72,7 @@
     align-items: center;
     justify-content: center;
     background: #000000;
+    z-index: 1;
   }
 
   .nav-menu ul {
@@ -75,7 +88,7 @@
     display: block;
     width: 100%;
     border-radius: 0;
-    padding: 14px;
+    padding: 7px;
     text-align: center;
     background: #000000;
   }
@@ -83,25 +96,62 @@
     flex-direction: column;
     align-items: center;
   }
+  .header-products-link .active-link {
+    display: none;
+  }
+ #header-products-nav {
+  background: #000000;
+    position: static;
+    opacity: 1;
+    visibility: visible;
+  }
+  .about {
+    padding: 25px 10px;
+  }
+  .banner {
+    padding: 30px 20px 10px;
+  }
   .product-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .product-content {
-    width: 75%;
+    width: 70%;
     margin: 15px auto;
+  }
+  .products-section {
+    padding: 20px 0;
+  }
+  .products-section h2 {
+    margin-bottom: 5px;
+  }
+  .reviews-section {
+    padding: 20px 0;
+  }
+  .review-content {
+    margin: 15px auto;
+  }
+  .contact-section {
+    padding: 30px 10px;
   }
   .contact-section .row {
     flex-direction: column;
     align-items: center;
   }
   .contact-section form {
-    width: 75%;
+    width: 90%;
+    padding: 20px;
+  }
+  .contact-section form .name-fields {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
   .contact-icons {
-    width: 75%;
+    width: 85%;
     margin: 30px auto 0;
+    padding: 15px 0;
   }
   .contact-icons a {
     display: flex;
@@ -117,32 +167,133 @@
   footer nav ul li a {
     margin: 20px auto;
   }
-  h1{
+  #product-footer{
+    display: none;
+  }
+  #footer-products-nav{
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    margin: -25px auto;
+  }
+  #footer-products-nav li a{
+    text-align: center;
+  }
+  h1 {
     font-size: 36px;
   }
-  h2{
+  h2 {
     font-size: 30px;
   }
-  h3{
+  h3 {
     font-size: 24px;
+  }
+  /* pages */
+  .about-page {
+    padding: 25px 20px;
+  }
+  .reviews-page {
+    padding: 25px 20px 0;
+  }
+  .reviews-page h2 {
+    margin: 0 auto 0;
+  }
+  .contact-page .row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-page form {
+    width: 85%;
+  }
+  .contact-page form .name-fields {
+    flex-direction: column;
+    align-items: center;
+  }
+  .mugs-h1,
+  .sintra-h1,
+  .money-envelopes-h1,
+  .ref-magnets-h1,
+  .loot-bags-h1,
+  .tote-bags-h1 {
+    margin: 20px auto 0;
+  }
+  .see-other-products h2 {
+    margin: 30px auto 10px;
+  }
+  .other-products-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+  .other-products-wrapper .product-content {
+    width: 35%;
+  }
+}
+@media (max-width: 640px) {
+  .about-page iframe {
+    width: 90%;
+    height: 370px;
+  }
+  .location-h2 {
+    margin: 25px auto 30px;
+  }
+}
+@media (max-width: 530px) {
+  .image-banner {
+    width: 90%;
+  }
+  p {
+    font-size: 14px;
+  }
+  .banner-button {
+    font-size: 14px;
+    padding: 10px 18px;
+  }
+  .review-button {
+    font-size: 14px;
+    padding: 10px 18px;
+    margin: -10px auto 5px;
+  }
+  .review-content {
+    padding: 20px;
+  }
+  .contact-page .contact-icons a {
+    font-size: 16px;
+  }
+}
+@media (max-width: 475px) {
+  .about-page iframe {
+    height: 300px;
+  }
+  .review-content {
+    width: 95%;
   }
 }
 @media (max-width: 455px) {
   .contact-section {
     padding: 20px 0;
   }
-    .contact-icons a {
+  .contact-icons a {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin: 10px auto;
-    font-size: 20px;
     text-align: center;
   }
 }
-@media (max-width: 425px){
-    .contact-section form .name-fields{
-        flex-direction: column;
-        align-items: center;
-    }
+@media (max-width: 425px) {
+  .contact-section form .name-fields {
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-page iframe {
+    height: 250px;
+  }
+  .other-products-wrapper .product-content {
+    width: 45%;
+  }
+}
+@media (max-width: 375px) {
+  .about-page iframe {
+    height: 200px;
+  }
 }

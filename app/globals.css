@@ -414,6 +414,9 @@ hr {
 .reviews-page h2 {
   margin: 0 auto 30px;
 }
+.review-content{
+  margin: 30px auto;
+}
 .contact-page {
   padding: 40px 20px;
   background: #f1f5f9;
@@ -508,10 +511,6 @@ hr {
   /* color: var(--nav-hover-color); */
   transition: 0.3s ease-in-out;
 }
-.the-link {
-  background: red;
-  color: #ffffff;
-}
-.active-link{
-  background: white;
+.active-link {
+  background: #d946ef !important;
 }
