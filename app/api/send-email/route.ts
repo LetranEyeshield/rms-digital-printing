@@ -42,8 +42,7 @@ import { verifySignatureAppRouter } from "@upstash/qstash/nextjs";
 
 const handler = async (request: Request) => {
   try {
-    const { firstName, lastName, email, phone, message } =
-      await request.json();
+    const { firstName, lastName, email, phone, message } = await request.json();
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -56,8 +55,14 @@ const handler = async (request: Request) => {
     const info = await transporter.sendMail({
       from: `"${firstName} ${lastName}" <${email}>`,
       to: process.env.TO_EMAIL,
-      subject: "Email From RM'S MUG PRINTING Website",
-      html: `...`,
+      subject: "Email From RM'S Digital Printing Website",
+      html: `
+        <h3>New message from your website</h3>
+        <p><strong>Name:</strong> ${firstName} ${lastName}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Phone:</strong> ${phone || "N/A"}</p>
+        <p><strong>Message:</strong><br/>${message}</p>
+      `,
     });
 
     console.log("Email sent:", info);
@@ -77,6 +82,3 @@ export const POST =
   process.env.NODE_ENV === "development"
     ? handler // ✅ no verification locally
     : verifySignatureAppRouter(handler); // 🔒 protected in prod
-
-
-

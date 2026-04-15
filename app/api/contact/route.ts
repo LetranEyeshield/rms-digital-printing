@@ -94,16 +94,84 @@
 //
 //
 //
-//WITHOUT UNSTASH/QSTASH AND ZOD VALIDATION
+//WITH UNSTASH/QSTASH AND ZOD VALIDATION
+// import { NextResponse } from "next/server";
+// import { ContactValidator } from "@/app/lib/validators/contact";
+// import { Client } from "@upstash/qstash";
+// import { ZodError } from "zod"; // ✅ ADD THIS
+
+// export async function POST(request: Request) {
+//   try {
+//     const body = await request.json();
+//     const validatedData = ContactValidator.parse(body);
+
+//     const qstash = new Client({
+//       token: process.env.QSTASH_TOKEN!,
+//     });
+
+//     if (process.env.NODE_ENV === "development") {
+//       await fetch("http://localhost:3000/api/send-email", {
+//         method: "POST",
+//         headers: {
+//           "Content-Type": "application/json",
+//         },
+//         body: JSON.stringify(validatedData),
+//       });
+//     } else {
+//       await qstash.publishJSON({
+//         url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`,
+//         body: validatedData,
+//       });
+//     }
+
+//     return NextResponse.json({ success: true });
+//   } catch (err: unknown) {
+//     // ✅ Proper Zod error handling
+//     if (err instanceof ZodError) {
+//       return NextResponse.json(
+//         {
+//           success: false,
+//           errors: err.issues, // 👈 this is what frontend uses
+//         },
+//         { status: 400 }
+//       );
+//     }
+
+//     console.error("Failed to enqueue email task:", err);
+
+//     return NextResponse.json(
+//       {
+//         success: false,
+//         message: "Internal server error",
+//       },
+//       { status: 500 }
+//     );
+//   }
+// }
+//
+//
+//WITH ZOD, DOMPURIFY AND UNSTASH/QSTASH
 import { NextResponse } from "next/server";
 import { ContactValidator } from "@/app/lib/validators/contact";
 import { Client } from "@upstash/qstash";
-import { ZodError } from "zod"; // ✅ ADD THIS
+import { ZodError } from "zod";
+import { sanitizeInput } from "@/app/lib/sanitizer/sanitize";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+
+    // ✅ 1. Validate first
     const validatedData = ContactValidator.parse(body);
+
+    // ✅ 2. Sanitize AFTER validation
+    const sanitizedData = {
+      firstName: sanitizeInput(validatedData.firstName),
+      lastName: sanitizeInput(validatedData.lastName),
+      email: sanitizeInput(validatedData.email),
+      phone: validatedData.phone ? sanitizeInput(validatedData.phone) : undefined,
+      message: sanitizeInput(validatedData.message),
+    };
 
     const qstash = new Client({
       token: process.env.QSTASH_TOKEN!,
@@ -115,23 +183,24 @@ export async function POST(request: Request) {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(validatedData),
+        // ✅ send sanitized data
+        body: JSON.stringify(sanitizedData),
       });
     } else {
       await qstash.publishJSON({
         url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/send-email`,
-        body: validatedData,
+        // ✅ send sanitized data
+        body: sanitizedData,
       });
     }
 
     return NextResponse.json({ success: true });
   } catch (err: unknown) {
-    // ✅ Proper Zod error handling
     if (err instanceof ZodError) {
       return NextResponse.json(
         {
           success: false,
-          errors: err.issues, // 👈 this is what frontend uses
+          errors: err.issues,
         },
         { status: 400 }
       );
